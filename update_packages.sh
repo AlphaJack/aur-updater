@@ -76,13 +76,24 @@ deps() {
     --answerclean None --answerdiff None --answeredit None "${deps[@]}"
 }
 
+# makepkg checks signatures against the builder's keyring, which is empty on a new runner
+import_keys() {
+  local keys
+  mapfile -t keys < <(grep -oP '^\s*validpgpkeys = \K\S+' .SRCINFO)
+  ((${#keys[@]})) || return 0
+  gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys "${keys[@]}" ||
+    gpg --keyserver hkps://keys.openpgp.org --recv-keys "${keys[@]}"
+}
+
 verify() {
   cd "$root/build/$1"
+  import_keys
   makepkg --verifysource --noconfirm
 }
 
 build() {
   cd "$root/build/$1"
+  import_keys
   # live output in a collapsed group, repeat the tail outside of it on failure
   echo "::group::makepkg output"
   if makepkg --force --noconfirm 2>&1 | tee makepkg.log; then
