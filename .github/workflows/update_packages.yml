@@ -5,8 +5,8 @@ name: update_packages
 
 on:
   schedule:
-    # every day at 05:00 UTC
-    - cron: "0 5 * * *"
+    # every day at 05:17 UTC, off the hour because GitHub delays runs queued at :00
+    - cron: "17 5 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
