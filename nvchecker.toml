@@ -247,6 +247,19 @@ github = "keeweb/keeweb"
 use_latest_release = true
 prefix = "v"
 
+# tracks release candidates too; amd/arc builds and non-linux 1.3.x rcs are excluded
+[larpcity-bin]
+source = "gitea"
+host = "git.larpcity.xyz"
+gitea = "larpcity/larp"
+use_max_tag = true
+include_regex = 'v[0-9.]+(-linux)?(-rc\.[0-9]+)?'
+exclude_regex = 'v1\.3\.1-rc\.[0-9]+'
+sort_version_key = "vercmp"
+prefix = "v"
+from_pattern = '^([\d.]+)(?:-linux)?-rc\.(\d+)$'
+to_pattern = '\1rc\2'
+
 [ldap-user-manager]
 source = "github"
 github = "wheelybird/ldap-user-manager"
@@ -748,6 +761,15 @@ github = "IdreesInc/Miracode"
 use_latest_release = true
 prefix = "v"
 
+# backup of skuza/vodka, which went offline; virage-* tags are excluded
+[vodka-bin]
+source = "gitea"
+host = "git.gtahub.st"
+gitea = "AlphaJack/vodka_backup"
+use_max_tag = true
+include_regex = 'v[0-9.]+'
+prefix = "v"
+
 [webtrees]
 source = "github"
 github = "fisharebest/webtrees"
@@ -797,10 +819,11 @@ user_agent = "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/1
 # manual: archived fork, no new releases
 # [citra-appimage]
 
-[coqui-tts]
-# version also pinned in package(), see overrides/coqui-tts.sh
-source = "pypi"
-pypi = "coqui-tts"
+# manual: dependency python-torchaudio fails to build in CI (CUDA_HOME not set)
+# [coqui-tts]
+# # version also pinned in package(), see overrides/coqui-tts.sh
+# source = "pypi"
+# pypi = "coqui-tts"
 
 [dbt-fusion-bin]
 # tags like v2.0.0-beta.12, pkgver 2.0.0.beta.12, see overrides/dbt-fusion-bin.sh
@@ -1025,8 +1048,12 @@ pypi = "django-recaptcha"
 source = "pypi"
 pypi = "opentimestamps"
 
-# TODO pkgver=902 sources: git://git.citadel.org/appl/gitroot/citadel.git#tag=Release_902 citadel.service webcit.service webcits.service 001-libical2_support_citadel.patch 001-libical2_support_webcit.patch
-# [citadel]
+# ebook manager, replaced the Citadel/UX groupware package
+[citadel]
+source = "github"
+github = "everydaythingssoftware/citadel"
+use_latest_release = true
+prefix = "v"
 
 [mkinitcpio-mercurio]
 source = "gitlab"

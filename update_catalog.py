@@ -4,20 +4,25 @@
 Sections of packages no longer maintained are removed, together with the comments
 in the same paragraph. Idempotent: other sections (also commented-out ones) are never touched.
 Sources are guessed from .SRCINFO; unknown ones are appended commented out with a TODO.
-
-Usage: ./update_catalog.py [MAINTAINER]
-MAINTAINER defaults to AUR_MAINTAINER, otherwise the GitHub repository owner.
 """
 
+import argparse
 import json
 import re
-import sys
 from pathlib import Path
 from urllib.parse import unquote
 
 from aur import get, maintainer
 
-MAINTAINER = sys.argv[1] if len(sys.argv) > 1 else maintainer()
+parser = argparse.ArgumentParser(
+    description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+)
+parser.add_argument(
+    "maintainer",
+    nargs="?",
+    help="AUR account (default: AUR_MAINTAINER, otherwise the GitHub repository owner)",
+)
+MAINTAINER = parser.parse_args().maintainer or maintainer()
 CONFIG = Path(__file__).resolve().parent / "nvchecker.toml"
 README = CONFIG.with_name("README.md")
 # not version based, nvchecker can't track them
