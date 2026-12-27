@@ -77,9 +77,8 @@ pypi = "tableofcontents"
 # Scraped
 
 [veracrypt-console-bin]
-source = "regex"
-url = "https://launchpad.net/veracrypt/trunk/"
-regex = 'veracrypt-console-([\d.]+)-Debian-11-amd64\.deb'
+source = "launchpad"
+launchpad = "veracrypt"
 
 [aide]
 source = "github"
@@ -262,7 +261,7 @@ to_pattern = '\1rc\2'
 
 [ldap-user-manager]
 source = "github"
-github = "wheelybird/ldap-user-manager"
+github = "wheelybird/luminary"
 use_max_tag = true
 exclude_regex = '.*(dev|rc|alpha|beta|pre).*'
 prefix = "v"
@@ -432,8 +431,7 @@ prefix = "v"
 [modsecurity-crs]
 source = "github"
 github = "coreruleset/coreruleset"
-use_max_tag = true
-exclude_regex = '.*(dev|rc|alpha|beta|pre).*'
+use_latest_release = true
 prefix = "v"
 
 [n-link]
@@ -811,9 +809,11 @@ pypi = "aider-chat"
 
 [ancestris]
 # daily zip, pkgver is the major version of the unstable download
-source = "regex"
-url = "https://www.ancestris.org/"
-regex = 'id="l-dwld-lin-u">Ancestris (\d+)<'
+source = "htmlparser"
+url = "https://www.ancestris.org/index.html"
+xpath = '//*[@id="l-dwld-lin-u"]'
+from_pattern = '^Ancestris (\d+)$'
+to_pattern = '\1'
 user_agent = "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
 
 # manual: archived fork, no new releases
@@ -827,19 +827,24 @@ user_agent = "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/1
 
 [dbt-fusion-bin]
 # tags like v2.0.0-beta.12, pkgver 2.0.0.beta.12, see overrides/dbt-fusion-bin.sh
-source = "regex"
+source = "jq"
 url = "https://public.cdn.getdbt.com/fs/latest.json"
-regex = '"tag": "v([^"]+)"'
+filter = '.tag | ltrimstr("v")'
 from_pattern = '-'
 to_pattern = '.'
 
 [dkimpy-milter]
-# source is a Debian tarball with a Debian revision, may need manual edits
 source = "pypi"
 pypi = "dkimpy-milter"
 
 # manual: gist, no versions
 # [en_se]
+
+[fastermp-server-bin]
+# client build; since 213 update.json also lists the Linux server's sha256, check `sixm-server --version` matches
+source = "jq"
+url = "https://fastermp.app/downloads/update.json"
+filter = '.build'
 
 # manual: Apple source requires manual download
 # [libcorecrypto]
@@ -969,7 +974,7 @@ prefix = "v"
 
 [dbt-core]
 source = "github"
-github = "dbt-labs/dbt-core"
+github = "dbt-labs/dbt"
 use_max_tag = true
 exclude_regex = '.*(dev|rc|alpha|beta|pre).*'
 prefix = "v"
@@ -977,14 +982,17 @@ prefix = "v"
 # prebuilt binaries of the Rust engine, released since 2.0
 [dbt-core-bin]
 source = "github"
-github = "dbt-labs/dbt-core"
-use_max_tag = true
-exclude_regex = '.*(dev|rc|alpha|beta|pre).*'
+github = "dbt-labs/dbt"
+use_latest_release = true
 prefix = "v"
 
 [python-gruut-ipa]
-source = "pypi"
-pypi = "gruut-ipa"
+# PKGBUILD builds from the GitHub tag
+source = "github"
+github = "rhasspy/gruut-ipa"
+use_max_tag = true
+exclude_regex = '.*(dev|rc|alpha|beta|pre).*'
+prefix = "v"
 
 [clickhouse-cpp]
 source = "github"
@@ -1010,12 +1018,20 @@ source = "pypi"
 pypi = "fastuuid"
 
 [fava-dashboards]
-source = "pypi"
-pypi = "fava-dashboards"
+# PKGBUILD builds from the GitHub tag
+source = "github"
+github = "andreasgerstmayr/fava-dashboards"
+use_max_tag = true
+exclude_regex = '.*(dev|rc|alpha|beta|pre).*'
+prefix = "v"
 
 [fava-portfolio-returns]
-source = "pypi"
-pypi = "fava-portfolio-returns"
+# PKGBUILD builds from the GitHub tag
+source = "github"
+github = "andreasgerstmayr/fava-portfolio-returns"
+use_max_tag = true
+exclude_regex = '.*(dev|rc|alpha|beta|pre).*'
+prefix = "v"
 
 [libcoraza]
 source = "github"
@@ -1036,17 +1052,27 @@ use_latest_release = true
 prefix = "v"
 
 [python-beancount-import]
-# PyPI only has a wheel, the PKGBUILD uses the GitHub tag of the same version
-source = "pypi"
-pypi = "beancount-import"
+# PyPI only has a wheel, the PKGBUILD builds from the GitHub tag
+source = "github"
+github = "jbms/beancount-import"
+use_max_tag = true
+exclude_regex = '.*(dev|rc|alpha|beta|pre).*'
+prefix = "v"
 
 [python-django-recaptcha]
-source = "pypi"
-pypi = "django-recaptcha"
+# PKGBUILD builds from the GitHub tag
+source = "github"
+github = "django-recaptcha/django-recaptcha"
+use_max_tag = true
+exclude_regex = '.*(dev|rc|alpha|beta|pre).*'
 
 [python-opentimestamps]
-source = "pypi"
-pypi = "opentimestamps"
+# PKGBUILD builds from the GitHub tag
+source = "github"
+github = "opentimestamps/python-opentimestamps"
+use_max_tag = true
+exclude_regex = '.*(dev|rc|alpha|beta|pre).*'
+prefix = "python-opentimestamps-v"
 
 # ebook manager, replaced the Citadel/UX groupware package
 [citadel]
