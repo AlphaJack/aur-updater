@@ -1096,5 +1096,8 @@ use_max_tag = true
 exclude_regex = '.*(dev|rc|alpha|beta|pre).*'
 prefix = "v"
 
-# TODO pkgver=? sources: HTTP Error 502: Bad Gateway
-# [sixng-bin]
+[sixng-bin]
+source = "github"
+github = "holdmysocks/SixNG"
+use_latest_release = true
+prefix = "v"
