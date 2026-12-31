@@ -1095,3 +1095,9 @@ github = "infinityofspace/pkb_client"
 use_max_tag = true
 exclude_regex = '.*(dev|rc|alpha|beta|pre).*'
 prefix = "v"
+
+[sixng-bin]
+source = "github"
+github = "holdmysocks/SixNG"
+use_latest_release = true
+prefix = "v"
