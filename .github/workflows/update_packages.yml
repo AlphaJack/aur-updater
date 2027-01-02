@@ -104,8 +104,11 @@ jobs:
       PYTHON: ${{ matrix.python }}
     steps:
 
+      # multilib provides dependencies such as umu-launcher
       - name: Install dependencies
-        run: pacman -Syu --noconfirm --needed git jq openssh pacman-contrib sudo
+        run: |
+          printf '\n[multilib]\nInclude = /etc/pacman.d/mirrorlist\n' >> /etc/pacman.conf
+          pacman -Syu --noconfirm --needed git jq openssh pacman-contrib sudo
 
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
